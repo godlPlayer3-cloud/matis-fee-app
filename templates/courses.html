@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+
+<h4 class="section-title">Courses / Fee Structure</h4>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header bg-white"><strong>Add New Course</strong></div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('add_course') }}">
+          <div class="mb-3">
+            <label class="form-label">Course Name</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Total Fee (&#8377;)</label>
+            <input type="number" step="0.01" name="total_fee" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Duration (months)</label>
+            <input type="number" name="duration_months" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-matis w-100"><i class="bi bi-plus-circle"></i> Add Course</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header bg-white"><strong>Existing Courses</strong></div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Fee</th>
+              <th>Duration</th>
+              <th>Students</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in courses %}
+            <tr>
+              <td>{{ c.name }}</td>
+              <td>&#8377;{{ "%.2f"|format(c.total_fee) }}</td>
+              <td>{{ c.duration_months or "-" }} {{ "months" if c.duration_months }}</td>
+              <td>{{ c.students|length }}</td>
+              <td>
+                <form method="POST" action="{{ url_for('delete_course', course_id=c.id) }}" onsubmit="return confirm('Delete this course?');">
+                  <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-4">No courses added yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

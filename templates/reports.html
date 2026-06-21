@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+
+<h4 class="section-title">Reports</h4>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6><i class="bi bi-calendar-day"></i> Daily Collection Report</h6>
+      <form method="GET" action="{{ url_for('report_daily') }}" class="d-flex gap-2 mt-2">
+        <input type="date" name="date" class="form-control" value="{{ today }}">
+        <button class="btn btn-matis">View</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6><i class="bi bi-calendar3"></i> Monthly Fee Collection</h6>
+      <form method="GET" action="{{ url_for('report_monthly') }}" class="d-flex gap-2 mt-2">
+        <input type="month" name="month" class="form-control" value="{{ today[:7] }}">
+        <button class="btn btn-matis">View</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6><i class="bi bi-exclamation-triangle"></i> Pending Fees Report</h6>
+      <p class="text-muted small mb-2">Students with outstanding balances.</p>
+      <a href="{{ url_for('report_pending') }}" class="btn btn-matis">View Report</a>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6><i class="bi bi-person-lines-fill"></i> Student-wise Fee History</h6>
+      <p class="text-muted small mb-2">Go to a student's profile and click "Full Statement".</p>
+      <a href="{{ url_for('students') }}" class="btn btn-outline-secondary">Go to Students</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

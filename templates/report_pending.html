@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Pending Fees{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+  <h4 class="section-title mb-0">Pending Fees Report</h4>
+  <div>
+    <button onclick="window.print()" class="btn btn-outline-secondary"><i class="bi bi-printer"></i> Print</button>
+    <a href="{{ url_for('reports') }}" class="btn btn-outline-secondary">Back</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Reg No</th>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Contact</th>
+          <th class="text-end">Net Payable</th>
+          <th class="text-end">Paid</th>
+          <th class="text-end">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.reg_no }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.course.name if s.course else "-" }}</td>
+          <td>{{ s.contact or "-" }}</td>
+          <td class="text-end">&#8377;{{ "%.2f"|format(s.net_payable) }}</td>
+          <td class="text-end">&#8377;{{ "%.2f"|format(s.total_paid) }}</td>
+          <td class="text-end text-danger fw-bold">&#8377;{{ "%.2f"|format(s.balance) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No pending fees. All students are paid up!</td></tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr class="table-light fw-bold">
+          <td colspan="6" class="text-end">Total Pending:</td>
+          <td class="text-end text-danger">&#8377;{{ "%.2f"|format(total_pending) }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

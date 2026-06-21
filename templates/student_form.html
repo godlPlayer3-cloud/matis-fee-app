@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if student else "Add" }} Student{% endblock %}
+{% block content %}
+
+<h4 class="section-title">{{ "Edit Student" if student else "Add New Student" }}</h4>
+
+<div class="card" style="max-width: 700px;">
+  <div class="card-body">
+    <form method="POST">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Reg No.</label>
+          <input type="text" class="form-control" value="{{ student.reg_no if student else next_reg_no }}" disabled>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Student Name *</label>
+        <input type="text" name="name" class="form-control" value="{{ student.name if student else '' }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Father's / Guardian's Name</label>
+        <input type="text" name="father_name" class="form-control" value="{{ student.father_name if student else '' }}">
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Contact No.</label>
+          <input type="text" name="contact" class="form-control" value="{{ student.contact if student else '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Course</label>
+          <select name="course_id" class="form-select">
+            <option value="">-- Select Course --</option>
+            {% for c in courses %}
+            <option value="{{ c.id }}" {% if student and student.course_id == c.id %}selected{% endif %}>
+              {{ c.name }} (&#8377;{{ "%.0f"|format(c.total_fee) }})
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Address</label>
+        <textarea name="address" class="form-control" rows="2">{{ student.address if student else '' }}</textarea>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Course Fee Override (optional)</label>
+          <input type="number" step="0.01" name="course_fee_override" class="form-control"
+                 value="{{ student.course_fee_override if student and student.course_fee_override else '' }}"
+                 placeholder="Leave blank to use course fee">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Concession</label>
+          <input type="number" step="0.01" name="concession" class="form-control" value="{{ student.concession if student else 0 }}">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-matis"><i class="bi bi-check-circle"></i> Save</button>
+      <a href="{{ url_for('students') }}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

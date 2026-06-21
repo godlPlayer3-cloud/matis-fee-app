@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <h4 class="section-title mb-0">Students</h4>
+  <a href="{{ url_for('add_student') }}" class="btn btn-matis"><i class="bi bi-person-plus"></i> Add Student</a>
+</div>
+
+<form method="GET" class="mb-3">
+  <div class="input-group" style="max-width: 400px;">
+    <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search name, reg no, contact...">
+    <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+  </div>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Reg No</th>
+          <th>Name</th>
+          <th>Course</th>
+          <th>Net Payable</th>
+          <th>Paid</th>
+          <th>Balance</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.reg_no }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.course.name if s.course else "-" }}</td>
+          <td>&#8377;{{ "%.2f"|format(s.net_payable) }}</td>
+          <td>&#8377;{{ "%.2f"|format(s.total_paid) }}</td>
+          <td>
+            {% if s.balance > 0 %}
+              <span class="badge badge-balance">&#8377;{{ "%.2f"|format(s.balance) }}</span>
+            {% else %}
+              <span class="badge badge-paid">Paid</span>
+            {% endif %}
+          </td>
+          <td class="text-nowrap">
+            <a href="{{ url_for('view_student', student_id=s.id) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+            <a href="{{ url_for('edit_student', student_id=s.id) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+            <a href="{{ url_for('collect_fee', student_id=s.id) }}" class="btn btn-sm btn-matis"><i class="bi bi-cash-coin"></i></a>
+            <form method="POST" action="{{ url_for('delete_student', student_id=s.id) }}" class="d-inline" onsubmit="return confirm('Remove this student?');">
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No students found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

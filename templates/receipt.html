@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Receipt {{ payment.receipt_no }}{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+  <h4 class="section-title mb-0">Fee Receipt</h4>
+  <div>
+    <a href="{{ url_for('receipt_pdf', payment_id=payment.id) }}" class="btn btn-matis"><i class="bi bi-file-pdf"></i> Download PDF</a>
+    <button onclick="window.print()" class="btn btn-outline-secondary"><i class="bi bi-printer"></i> Print</button>
+    <a href="{{ url_for('view_student', student_id=student.id) }}" class="btn btn-outline-secondary">Back</a>
+  </div>
+</div>
+
+<div class="receipt-box">
+  <div class="receipt-header">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="MATIS Logo">
+    <div class="flex-grow-1">
+      <div class="institute-name">{{ INSTITUTE.name }}</div>
+      <div class="institute-address">{{ INSTITUTE.address }}</div>
+    </div>
+  </div>
+  <div class="receipt-contact">
+    <span><a href="https://{{ INSTITUTE.website }}">{{ INSTITUTE.website }}</a></span>
+    <span><a href="mailto:{{ INSTITUTE.email }}">{{ INSTITUTE.email }}</a></span>
+    <span>{{ INSTITUTE.phone }}</span>
+  </div>
+
+  <table class="receipt-table">
+    <tr>
+      <td class="label">Reg No.</td>
+      <td>{{ student.reg_no }}</td>
+      <td class="label">Course</td>
+      <td>{{ student.course.name if student.course else "-" }}</td>
+      <td class="label">Date</td>
+      <td>{{ payment.date.strftime("%d-%m-%Y") }}</td>
+    </tr>
+    <tr>
+      <td class="label">Student's Name</td>
+      <td colspan="3">{{ student.name }}</td>
+      <td class="label">Course Fees</td>
+      <td>&#8377; {{ "%.2f"|format(student.course_fee) }}</td>
+    </tr>
+    <tr>
+      <td class="label">Father's/Guardian's Name</td>
+      <td colspan="3">{{ student.father_name or "-" }}</td>
+      <td class="label">Received Fees</td>
+      <td>&#8377; {{ "%.2f"|format(student.total_paid) }}</td>
+    </tr>
+    <tr>
+      <td class="label">Paid Amount</td>
+      <td colspan="3" class="paid-amount">&#8377; {{ "%.0f"|format(payment.amount_paid) }}</td>
+      <td class="label">Concession</td>
+      <td>&#8377; {{ "%.2f"|format(student.concession) }}</td>
+    </tr>
+    <tr>
+      <td class="label">In Words</td>
+      <td colspan="5" class="receipt-words">{{ amount_words }}</td>
+    </tr>
+  </table>
+
+  <div class="receipt-sign">Auth. Signature</div>
+</div>
+
+<p class="text-center text-muted small mt-3 no-print">
+  Receipt No: {{ payment.receipt_no }} &middot; Mode: {{ payment.mode }}
+  {% if payment.remarks %} &middot; {{ payment.remarks }}{% endif %}
+</p>
+
+{% endblock %}
