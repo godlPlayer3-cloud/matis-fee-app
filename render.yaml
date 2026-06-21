@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: matis-fee-collection
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        value: matis@123
+      - key: PYTHON_VERSION
+        value: 3.11.9
+    disk:
+      name: matis-data
+      mountPath: /opt/render/project/src/instance
+      sizeGB: 1
